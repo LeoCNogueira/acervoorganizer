@@ -185,6 +185,8 @@ document.addEventListener('click', function (e) {
         <ul>
           <li>Pares RAW + JPG reconhecidos e mantidos juntos</li>
           <li>XMP do Lightroom e do Camera Raw acompanham as fotos</li>
+          <li>Seleção do cliente: os RAW das fotos escolhidas na galeria juntos numa pasta</li>
+          <li>Catálogo do Lightroom conferido antes de mover, com o roteiro para reencontrar as pastas</li>
           <li>Pastas por data de captura, lida do EXIF</li>
           <li>Duplicatas encontradas pelo conteúdo, não pelo nome</li>
           <li>Fotos corrompidas ou vazias apontadas antes do cliente pedir</li>
@@ -196,7 +198,7 @@ document.addEventListener('click', function (e) {
         <p>Cada vídeo continua com a telemetria, o proxy e a miniatura.</p>
         <ul>
           <li>Telemetria .SRT sempre ao lado do vídeo</li>
-          <li>Proxies .LRF e .LRV juntos, numa pasta _PROXIES ou onde estão</li>
+          <li>Proxies .LRF e .LRV juntos, numa pasta _PROXIES ou onde estão, com o espaço que ocupam</li>
           <li>DJI Avata 360 (.OSV) e Insta360 (.insv e .insp), com as duas lentes juntas e os nomes originais</li>
           <li>Data de gravação lida do próprio vídeo</li>
           <li>GoPro: proxies .LRV e miniaturas .THM reconhecidos</li>
@@ -246,6 +248,8 @@ document.addEventListener('click', function (e) {
       <div><dt>Sincronizar pastas</dt><dd>Deixe o backup no disco externo ou no NAS igual ao acervo, em Espelho, Adicionar e atualizar ou Dois sentidos (o Mac e o notebook de viagem). Salve tarefas e programe o backup: a cada N horas, em dias e horário ou ao conectar o disco, com o app na barra de menus. Você revisa o plano antes, cada cópia é conferida por SHA-256 e o que seria substituído ou removido vai para a pasta acervo_versoes. Pode ser desfeita.</dd></div>
       <div><dt>Relatório do acervo</dt><dd>Quantidades, formatos, maiores arquivos e pastas mais cheias, com exportação em TXT e CSV.</dd></div>
       <div><dt>Seguro em NAS</dt><dd>Verifica a conexão durante as operações longas e para com segurança se o volume cair.</dd></div>
+      <div><dt>Seleção do cliente</dt><dd>Os números das fotos que o cliente escolheu na galeria, a lista colada, o CSV ou uma pasta com as escolhidas: o app acha o RAW de cada uma, com o JPG e o XMP, e copia ou move para selecionadas_cliente. Também copia os nomes exatos para o filtro do Lightroom.</dd></div>
+      <div><dt>Lightroom Classic</dt><dd>Antes de organizar, confere o catálogo, só lendo, e mostra quais pastas serão afetadas. Depois, o roteiro diz para onde foi cada pasta.</dd></div>
       <div><dt>Importar cartão</dt><dd>Cópia do cartão conferida por checksum (SHA-256), com segunda cópia opcional em outro disco e pastas por data e sessão. O cartão é só lido.</dd></div>
     </dl>
   </div>
@@ -363,7 +367,8 @@ document.addEventListener('click', function (e) {
       <details><summary>Funciona com NAS?</summary><p>Sim, com o volume do NAS montado no Mac, como Synology e QNAP pela rede. O app verifica a conexão durante as operações longas e para com segurança se ela cair; o que já foi movido fica registrado e pode ser desfeito.</p></details>
       <details><summary>O app faz backup do acervo?</summary><p>Ele mantém o backup em dia: compara o acervo com a pasta do backup, num disco externo ou no NAS, e deixa as duas iguais. Copiar para o backup o que falta nele vem no desbloqueio. Os modos Espelho, Adicionar e atualizar e Dois sentidos, as tarefas salvas e o backup agendado (a cada N horas, em dias e horário ou ao conectar o disco) ficam na compra Sincronização e Backup, de R$ 69,90 uma única vez. Antes de qualquer cópia você revisa o plano, cada cópia é conferida por SHA-256 e nada é apagado: versões substituídas e arquivos que só existiam no backup vão para a pasta acervo_versoes. A sincronização pode ser desfeita.</p></details>
       <details><summary>Funciona no meu Mac?</summary><p>Funciona em Macs com macOS 13 ou mais novo, com processador Apple ou Intel.</p></details>
-      <details><summary>E o meu catálogo do Lightroom?</summary><p>Os arquivos XMP acompanham as fotos. Se as pastas já estão num catálogo do Lightroom Classic, mover as fotos fora do Lightroom faz o catálogo perder o caminho; depois de organizar, use no Lightroom a opção de localizar a pasta ausente e aponte o novo lugar.</p></details>
+      <details><summary>Como acho os RAW das fotos que o cliente escolheu?</summary><p>Na tela Seleção do cliente, escolha a pasta da sessão e digite os números das fotos escolhidas (123, 456 ou a faixa 120-125), cole a lista da galeria (Wfolio, Pixieset, Pic-Time…), abra o CSV ou use uma pasta com as fotos escolhidas. O app acha o RAW de cada uma, com o JPG e o XMP, e copia ou move tudo para a pasta selecionadas_cliente, sem sobrescrever e com desfazer. Também copia os nomes exatos para colar no filtro do Lightroom. Procurar é grátis; copiar ou mover faz parte do desbloqueio.</p></details>
+      <details><summary>E o meu catálogo do Lightroom?</summary><p>Os arquivos XMP acompanham as fotos. Se as pastas estão num catálogo do Lightroom Classic, escolha o catálogo e o app mostra, antes de mover, quantas fotos e pastas dele serão afetadas: ele só lê o catálogo, nunca o altera. Salve antes os metadados no arquivo (⌘S), para as edições irem no XMP. Depois de organizar, o "Roteiro para o Lightroom" mostra para onde foi cada pasta; no Lightroom, use "Localizar pasta ausente…" e aponte o lugar novo.</p></details>
       <details><summary>Quais formatos são reconhecidos?</summary><p>Fotos em JPG, HEIC, PNG, TIFF e nos principais formatos RAW (CR3, CR2, NEF, ARW, RAF, DNG, ORF, RW2 e outros), com XMP. Vídeos em MOV, MP4, MTS, MKV, AVI e outros, com .SRT, .LRF, .LRV e .THM. Vídeos 360° da DJI (.OSV) e da Insta360 (.insv e .insp).</p></details>
       <details><summary>O app coleta meus dados?</summary><p>Não. Não há conta, anúncios, análise de uso ou rastreamento, e suas fotos nunca saem dos seus discos. Veja a <a href="privacy.html">política de privacidade</a>.</p></details>
       <details><summary>Posso usar em mais de um Mac?</summary><p>Sim. O desbloqueio vale nos Macs com a mesma conta da App Store. Num Mac novo, use Configurações, Licença, Restaurar compras.</p></details>
@@ -413,6 +418,7 @@ document.addEventListener('click', function (e) {
     { "@type": "Question", "name": "O app pode apagar ou estragar meus arquivos?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Ele nunca apaga e nunca sobrescreve. Duplicatas e arquivos com problema são movidos para pastas próprias, e toda organização pode ser desfeita." } },
     { "@type": "Question", "name": "Funciona com NAS?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, com o volume do NAS montado no Mac. O app verifica a conexão durante as operações longas e para com segurança se ela cair." } },
     { "@type": "Question", "name": "O app faz backup do acervo?", "acceptedAnswer": { "@type": "Answer", "text": "Ele mantém o backup em dia: compara o acervo com a pasta do backup, num disco externo ou no NAS, e deixa as duas iguais. Copiar o que falta vem no desbloqueio; Espelho, Dois sentidos, tarefas e backup agendado ficam na compra Sincronização e Backup, de R$ 69,90 uma única vez. Nada é apagado e a sincronização pode ser desfeita." } },
+    { "@type": "Question", "name": "Como acho os RAW das fotos que o cliente escolheu?", "acceptedAnswer": { "@type": "Answer", "text": "Na tela Seleção do cliente, escolha a pasta da sessão e digite os números das fotos escolhidas (123, 456 ou a faixa 120-125), cole a lista da galeria (Wfolio, Pixieset, Pic-Time…), abra o CSV ou use uma pasta com as fotos escolhidas. O app acha o RAW de cada uma, com o JPG e o XMP, e copia ou move tudo para a pasta selecionadas_cliente, sem sobrescrever e com desfazer. Também copia os nomes exatos para colar no filtro do Lightroom. Procurar é grátis; copiar ou mover faz parte do desbloqueio." } },
     { "@type": "Question", "name": "Funciona no meu Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Funciona em Macs com macOS 13 ou mais novo, com processador Apple ou Intel." } },
     { "@type": "Question", "name": "O app coleta meus dados?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Não há conta, anúncios, análise de uso ou rastreamento, e suas fotos nunca saem dos seus discos." } }
   ]
